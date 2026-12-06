@@ -66,3 +66,11 @@
 - Gates on final file (sha 44ed279c..., 223,714 B): render 3x byte-identical,
   empty-venv exit 0 + sha identical, flames 12, crosses 8, soldiers 5,
   sea ring 28/28/44/46. Kit check rerun (see below).
+
+## Revision v3 (7 Dec 2026 ~06:28 WIB, after Meguri 6664 defect 2)
+- Hero 3 WHY line: "The sentence is carried out, 16 years on." ->
+  "17 years on." (Hasan killed 13 in 2009; paper dated 5 Dec 2026;
+  2026-2009 = 17, not 16 — Meguri caught it in her 3x crop).
+- No other change vs v2. Gates on final file (sha f2ec4334...,
+  223,673 B): render 3x byte-identical, flames 12, soldiers 5,
+  sea ring 28/28/44/46.

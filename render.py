@@ -279,7 +279,7 @@ hero(HX[2], 3, "OFFICIAL", GREEN_D,
      "HASAN EXECUTED BY FIRING SQUAD",
      "Nidal Hasan dies 13:17 CST at Fort Hood — first US military execution "
      "since 1961. He killed 13 there in 2009.",
-     "WHY IT MATTERS: The sentence is carried out, 16 years on.",
+     "WHY IT MATTERS: The sentence is carried out, 17 years on.",
      scene_hasan)
 
 # ---- 12 card scenes (372..664) ---------------------------------------
