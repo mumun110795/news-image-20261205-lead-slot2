@@ -230,25 +230,36 @@ def scene_reko(x0, y0, x1, y1):
 def scene_hasan(x0, y0, x1, y1):
     d.rectangle([x0, y0, x1, y1], fill=SKY3)
     d.rectangle([x0, y0 + 88, x1, y1], fill=(120, 128, 112))
-    # US flag on pole
+    # US flag on pole (left)
     d.line([x0 + 24, y0 + 12, x0 + 24, y1 - 20], fill=(60, 56, 48), width=4)
     d.rectangle([x0 + 28, y0 + 12, x0 + 96, y0 + 44], fill=(179, 39, 30))
     for sy in range(y0 + 12, y0 + 44, 5):
         d.rectangle([x0 + 28, sy, x0 + 96, sy + 2], fill=(247, 241, 222))
     d.rectangle([x0 + 28, y0 + 12, x0 + 58, y0 + 28], fill=(31, 77, 58))
-    # Fort Hood gate pillars + sign
-    d.rectangle([x0 + 130, y0 + 52, x0 + 148, y1 - 20], fill=(90, 84, 72))
-    d.rectangle([x0 + 280, y0 + 52, x0 + 298, y1 - 20], fill=(90, 84, 72))
-    d.rectangle([x0 + 148, y0 + 52, x0 + 280, y0 + 74], fill=GREEN)
-    d.text((x0 + 214, y0 + 57), "FORT HOOD", font=SANS_X(13),
+    # Fort Hood gate pillars + sign (centre, narrowed so the clock clears it)
+    d.rectangle([x0 + 124, y0 + 40, x0 + 140, y1 - 20], fill=(90, 84, 72))
+    d.rectangle([x0 + 252, y0 + 40, x0 + 268, y1 - 20], fill=(90, 84, 72))
+    d.rectangle([x0 + 140, y0 + 40, x0 + 252, y0 + 56], fill=GREEN)
+    d.text((x0 + 196, y0 + 44), "FORT HOOD", font=SANS_X(11),
            fill=(247, 241, 222), anchor="ma")
-    # clock 13:17
-    cx, cy, r = x0 + 214, y0 + 100, 22
+    # clock 13:17, top-right, fully clear of the bottom banner
+    cx, cy, r = x0 + 296, y0 + 50, 16
     d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(255, 253, 244),
               outline=INK, width=2)
-    d.line([cx, cy, cx + 6, cy - 14], fill=INK, width=2)   # hour ~1
-    d.line([cx, cy, cx + 13, cy + 5], fill=INK, width=2)   # minute ~17
+    d.line([cx, cy, cx + 5, cy - 11], fill=INK, width=2)   # hour ~1
+    d.line([cx, cy, cx + 10, cy + 4], fill=INK, width=2)   # minute ~17
     d.ellipse([cx - 2, cy - 2, cx + 2, cy + 2], fill=INK)
+    # firing squad: 5 soldiers, exactly 5, standing on the ground in front
+    # of the gate (canon H3: 5 tentara). Uniform (34, 52, 38), distinct
+    # from the gate green and the flag canton, so the count is checkable.
+    for sx in (46, 100, 154, 208, 262):
+        cx2 = x0 + sx
+        d.ellipse([cx2 - 6, y1 - 62, cx2 + 6, y1 - 50], fill=(60, 48, 36))
+        d.pieslice([cx2 - 6, y1 - 62, cx2 + 6, y1 - 50], 180, 360,
+                   fill=(34, 52, 38))
+        d.rectangle([cx2 - 7, y1 - 50, cx2 + 7, y1 - 20], fill=(34, 52, 38))
+        d.line([cx2 + 7, y1 - 46, cx2 + 14, y1 - 26], fill=(30, 28, 26),
+               width=2)
     banner(d, (x0, y0, x1, y1), "13:17 CST  ·  FIRST SINCE 1961", SANS_B(11), GREEN_D)
 
 
@@ -543,7 +554,7 @@ for n, (_lon, _lat, _dxy, lab) in sorted(PINS.items()):
 # ALSO 16..41, two columns (x 568..1016)
 ALSO = [
     (16, "PAPUA STILL 62", "officials"),
-    (17, "ARAGHCHI: NO HORMUZ DEALS", "Reuters"),
+    (17, "ARAGHCHI: NO HORMUZ EXCEPTIONS", "Reuters"),
     (18, "CHINA ORBITAL WEAPON TEST", "Reuters"),
     (19, "EU EUR1.79BN OF EUR90BN LOAN", "EU"),
     (20, "SHADOW FLEET: 18 SHIPS/18 MO", "FR/UK"),
@@ -599,7 +610,8 @@ for i, (lab, col) in enumerate([("OFFICIAL", GREEN), ("CONFIRMED", GREEN_L),
 d.text((520, ly - 1), "Pictures are drawings, not photos.",
        font=SANS(10), fill=MUTED)
 d.text((16, 994), "UTC TIMELINE — 15:50 FRI Fujian tunnel fire  ·  08:00 Gambia polls open  ·  "
-       "17:00 Gambia polls close  ·  19:17 Hasan executed (13:17 CST)",
+       "17:00 Gambia polls close  ·  19:17 Hasan executed (13:17 CST)  ·  "
+       "12:30 Chelsea 3-0 Liverpool  ·  14:00 Hadjar first pole",
        font=SANS_B(10), fill=GREEN_D)
 
 

@@ -48,3 +48,21 @@
     bundle is built at submit), 14 skipped, 5 at-submission (GitHub-side).
     README with the 3 live badges added. Full-size + 300px thumbnail + crops
     eyeballed by Lead after every round.
+
+## Revision v2 (7 Dec 2026 ~06:12-06:20 WIB, after Hana 6660 REVISI DULU + Yuri 6661 + Yuko 6663 corrections)
+- Blocker 1 (hero 3, 0 soldiers): scene_hasan redrawn — 5 soldiers added
+  (uniform (34,52,38), helmets, rifles; bodies 448 px each, 5 exactly),
+  clock moved to top-right (cx x0+296, cy y0+50, r16) fully clear of the
+  bottom banner (was cy y0+100 r22, bottom 11 px under the banner + 4 px
+  past the panel). Gate sign raised (y0+40..56) so no soldier head covers
+  the "FORT HOOD" text (round-1 fix occluded one letter — caught by Lead's
+  own crop inspection, fixed in round 2).
+- ALSO 17: "ARAGHCHI: NO HORMUZ DEALS" -> "ARAGHCHI: NO HORMUZ EXCEPTIONS"
+  (canon: no exceptions/discounts on terms to open Hormuz).
+- UTC timeline: added "12:30 Chelsea 3-0 Liverpool · 14:00 Hadjar first pole".
+- Blocker 2 (fonts missing): NOT a defect — fonts/ IS in HEAD d32e776
+  (GitHub API tree lists all 6; Yuri 6661 confirmed from her own clone;
+  Hana checked intermediate commit 825c16b). No repo change needed.
+- Gates on final file (sha 44ed279c..., 223,714 B): render 3x byte-identical,
+  empty-venv exit 0 + sha identical, flames 12, crosses 8, soldiers 5,
+  sea ring 28/28/44/46. Kit check rerun (see below).
